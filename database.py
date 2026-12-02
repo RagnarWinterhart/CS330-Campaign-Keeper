@@ -192,10 +192,14 @@ def get_character_id_by_name(name, campaign_id):
 
 def get_session_attendance_counts(campaign_name):
     return _execute_query(
-        "SELECT gs.id, gs.session_name, COUNT(sa.player_character_id) AS attendance_count " +
-        "FROM game_sessions gs JOIN campaign c ON gs.campaign_id = c.id " +
-        "LEFT JOIN session_attendance sa ON gs.id = sa.session_id " + 
-        "WHERE c.name = %s "  +
+        "SELECT gs.id, gs.session_name, "
+        "COUNT(sa.player_character_id) AS attendance_count, "
+        "GROUP_CONCAT(pc.name ORDER BY pc.name SEPARATOR ', ') AS attending_characters "
+        "FROM game_sessions gs "
+        "JOIN campaign c ON gs.campaign_id = c.id "
+        "LEFT JOIN session_attendance sa ON gs.id = sa.session_id "
+        "LEFT JOIN player_character pc ON sa.player_character_id = pc.id "
+        "WHERE c.name = %s "
         "GROUP BY gs.id, gs.session_name "
         "ORDER BY gs.id;",
         (campaign_name,),

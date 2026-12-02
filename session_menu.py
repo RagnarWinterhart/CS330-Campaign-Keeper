@@ -186,8 +186,9 @@ def session_attendance_report():
         print("No sessions found for this campaign.")
     else:
         for session in attendance:
-            session_id, session_name, attendance_count = session
+            session_id, session_name, attendance_count, attending_characters = session
 
             print(f"\nSession Name: {session_name}")
             print(f"Characters Attended: {attendance_count}")
+            print(f"Attending Characters: {attending_characters or 'None'}")
             print("-------------------------")
