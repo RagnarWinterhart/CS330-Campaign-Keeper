@@ -24,19 +24,19 @@ Campaign Keeper is a Python command-line application for organizing tabletop RPG
 
 Campaign Keeper uses a local MySQL database named `campaign_keeper`.
 
-1. Create the database in MySQL:
+1. **Create the database** in MySQL:
 
    ```sql
    CREATE DATABASE campaign_keeper;
    ```
 
-2. Apply the SQL migration files in order:
+2. **Apply the SQL migration files** in numerical order using MySQL Workbench or another MySQL client:
 
    - `001_initial_schema.sql`
    - `002_expand_campaign_name.sql`
    - `003_game_sessions_table.sql`
 
-These migration files create and update the tables used by the application. Apply them manually in order; the application does not run migrations automatically.
+These migration files create and update the tables required by the application. Migrations must be applied manually; the application does not currently run them automatically.
 
 ## Installation and Configuration
 
